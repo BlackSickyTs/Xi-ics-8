@@ -7,95 +7,94 @@ export default function SpiderwebBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     let animationFrameId: number;
-    let width: number;
-    let height: number;
-    let particles: Particle[] = [];
-    const particleCount = 100;
-    const maxDistance = 150;
-    const mouse = { x: -100, y: -100 };
-
-    class Particle {
+    let width = 0;
+    let height = 0;
+    
+    interface Particle {
       x: number;
       y: number;
       vx: number;
       vy: number;
       size: number;
-
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.size = Math.random() * 1.5;
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > width) this.vx *= -1;
-        if (this.y < 0 || this.y > height) this.vy *= -1;
-      }
-
-      draw() {
-        if (!ctx) return;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-        ctx.fill();
-      }
     }
+
+    let particles: Particle[] = [];
+    const particleCount = 60; // Reduced for performance
+    const maxDistance = 180;
+    const mouse = { x: -200, y: -200 };
+
+    const createParticle = (): Particle => ({
+      x: Math.random() * (width || window.innerWidth),
+      y: Math.random() * (height || window.innerHeight),
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      size: Math.random() * 1.5 + 0.5,
+    });
 
     const init = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      particles = [];
-      for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-      }
+      particles = Array.from({ length: particleCount }, createParticle);
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
 
-      particles.forEach((p, i) => {
-        p.update();
-        p.draw();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        
+        // Update position
+        p.x += p.vx;
+        p.y += p.vy;
 
-        // Connect to other particles
+        // Bounce off edges
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        // Draw particle
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.fill();
+
+        // Connect to other particles nearby
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
           const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < maxDistance) {
+          if (distSq < maxDistance * maxDistance) {
+            const dist = Math.sqrt(distSq);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - dist / maxDistance)})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.12 * (1 - dist / maxDistance)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
 
-        // Connect to mouse
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < maxDistance * 1.5) {
+        // Connect to mouse nearby
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mDistSq = mdx * mdx + mdy * mdy;
+        const mouseRange = maxDistance * 1.2;
+
+        if (mDistSq < mouseRange * mouseRange) {
+          const mDist = Math.sqrt(mDistSq);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.25 * (1 - dist / (maxDistance * 1.5))})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.3 * (1 - mDist / mouseRange)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
-      });
+      }
 
       animationFrameId = requestAnimationFrame(animate);
     };
@@ -124,8 +123,8 @@ export default function SpiderwebBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-      style={{ background: 'transparent' }}
+      className="fixed inset-0 pointer-events-none"
+      style={{ zIndex: 0, opacity: 0.6 }}
     />
   );
 }

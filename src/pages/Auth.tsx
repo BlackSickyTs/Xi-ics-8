@@ -7,7 +7,6 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Sparkles } from "lucide-react";
-import SpiderwebBackground from "@/components/SpiderwebBackground";
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -53,7 +52,6 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center px-4 bg-transparent backdrop-blur-[2px] opacity-100 relative z-20">
-      <SpiderwebBackground />
       <Card className="w-full max-w-md p-8 glass-card shadow-soft relative z-30">
         <div className="flex flex-col items-center mb-6">
           <div className="w-14 h-14 rounded-2xl bg-gradient-warm border border-white/10 flex items-center justify-center mb-4">
