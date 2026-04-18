@@ -286,7 +286,7 @@ export default function Chat() {
   };
 
   return (
-    <div className="flex h-screen bg-transparent text-foreground overflow-hidden">
+    <div className="flex h-screen w-full bg-transparent text-foreground overflow-hidden opacity-100 relative z-10">
       {/* Background Starfield */}
       <div className="stars-layer" />
 

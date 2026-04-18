@@ -112,7 +112,7 @@
   body::before {
     content: "";
     @apply fixed inset-0;
-    z-index: -10;
+    z-index: -100;
     background-image: 
       radial-gradient(circle at 15% 25%, rgba(60, 60, 120, 0.45) 0%, transparent 60%),
       radial-gradient(circle at 85% 75%, rgba(80, 60, 120, 0.45) 0%, transparent 60%),
@@ -127,7 +127,7 @@
   /* Starfield Particle System */
   .stars-layer {
     @apply fixed inset-0 pointer-events-none;
-    z-index: -1;
+    z-index: -90;
     background-image: 
       radial-gradient(1.5px 1.5px at 20px 30px, #fff, rgba(0,0,0,0)),
       radial-gradient(1px 1px at 150px 40px, #fff, rgba(0,0,0,0)),
@@ -159,7 +159,7 @@
   body::after {
     content: "";
     @apply fixed inset-0 pointer-events-none opacity-[0.05];
-    z-index: -1;
+    z-index: -80;
     background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.08), rgba(0, 255, 0, 0.04), rgba(0, 0, 255, 0.08));
     background-size: 100% 3px, 4px 100%;
     animation: staticFlicker 0.2s steps(4) infinite;
@@ -199,7 +199,8 @@
   }
 
   .glass-card {
-    @apply bg-card/60 backdrop-blur-xl border border-white/5;
+    @apply bg-card/80 backdrop-blur-2xl border border-white/10;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   }
 
   .hover-glow {
