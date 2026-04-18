@@ -90,15 +90,15 @@
   }
 
   html {
-    background: #020205;
+    background-color: #020205;
     color: hsl(var(--foreground));
-    min-height: 100%;
+    min-height: 100vh;
   }
 
   body {
     @apply text-foreground font-sans antialiased overflow-x-hidden;
     font-feature-settings: "ss01", "cv11";
-    background-color: #020205;
+    background: transparent !important;
     position: relative;
     min-height: 100vh;
   }
