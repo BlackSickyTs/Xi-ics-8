@@ -12,6 +12,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import SpiderwebBackground from "@/components/SpiderwebBackground";
 
 type Mode = "chat" | "image" | "research";
 type DBMessage = {
@@ -287,8 +288,8 @@ export default function Chat() {
 
   return (
     <div className="flex h-screen w-full bg-transparent text-foreground overflow-hidden opacity-100 relative z-10">
-      {/* Background Starfield */}
-      <div className="stars-layer" />
+      {/* Dynamic Cursor Spiderweb */}
+      <SpiderwebBackground />
 
       {/* Sidebar */}
       <aside className={`
