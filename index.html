@@ -33,7 +33,27 @@
 </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div style="background:#020205; color:#fff; height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:sans-serif; position:fixed; inset:0; z-index:9999;">
+        <div style="width:40px; height:40px; border:3px solid rgba(255,255,255,0.1); border-top-color:#fff; border-radius:50%; animation:spin 1s linear infinite; margin-bottom:20px;"></div>
+        <p style="opacity:0.5; font-size:14px; letter-spacing:0.05em;">ANTHROPOD INITIALIZING</p>
+      </div>
+    </div>
+    <style>
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+    <script>
+      // failsafe check
+      window.onload = () => {
+        console.log("Window Loaded. Checking root...");
+        setTimeout(() => {
+          const root = document.getElementById('root');
+          if (root && root.innerHTML.includes('INITIALIZING')) {
+             console.error("React failed to mount within 8 seconds.");
+          }
+        }, 8000);
+      };
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
