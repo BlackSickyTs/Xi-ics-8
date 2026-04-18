@@ -329,14 +329,14 @@ export default function Chat() {
           <div className="space-y-1 pb-2">
             <AnimatePresence mode="popLayout">
               {conversations.map((c, i) => (
-                <motion.button
+                <motion.div
                   key={c.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ delay: i * 0.05 }}
                   onClick={() => { navigate(`/c/${c.id}`); setSidebarOpen(false); }}
-                  className={`group w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-all duration-300
+                  className={`group w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-all duration-300 cursor-pointer
                     ${conversationId === c.id ? "bg-sidebar-accent text-foreground shadow-sm" : "text-sidebar-foreground hover:bg-sidebar-accent/40"}
                   `}
                 >
@@ -344,12 +344,12 @@ export default function Chat() {
                   <span className="truncate flex-1">{c.title || "New chat"}</span>
                   <button
                     onClick={(e) => handleDeleteConversation(c.id, e)}
-                    className="opacity-0 group-hover:opacity-100 transition p-0.5 hover:text-destructive"
+                    className="opacity-0 group-hover:opacity-100 transition p-0.5 hover:text-destructive active:scale-95"
                     aria-label="Delete"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
-                </motion.button>
+                </motion.div>
               ))}
             </AnimatePresence>
             {conversations.length === 0 && (
