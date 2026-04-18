@@ -42,8 +42,9 @@ export default function Auth() {
         if (error) throw error;
         navigate("/", { replace: true });
       }
-    } catch (err: any) {
-      toast.error(err.message || "Something went wrong");
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Something went wrong";
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }

@@ -250,8 +250,9 @@ export default function Chat() {
       }
 
       loadConversations();
-    } catch (err: any) {
-      toast.error(err.message || "Something went wrong");
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Something went wrong";
+      toast.error(errorMessage);
     } finally {
       setStreaming(false);
     }

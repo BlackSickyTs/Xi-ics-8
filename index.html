@@ -20,10 +20,24 @@
   <meta name="twitter:title" content="Anthropod AI Chat">
   <meta property="og:description" content="The next generation of conversational intelligence. Deep research, stunning image generation, and thoughtful companion for the modern dark web.">
   <meta name="twitter:description" content="The next generation of conversational intelligence. Deep research, stunning image generation, and thoughtful companion for the modern dark web.">
+  <style>
+    body { margin: 0; background: #020205; min-height: 100vh; }
+    #root {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
 </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div style="display: flex; align-items: center; justify-content: center; height: 100vh; width: 100%; color: #fff; font-family: 'Inter', sans-serif; opacity: 0.5;">
+        <p>Loading Intelligence...</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
