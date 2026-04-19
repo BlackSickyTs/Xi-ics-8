@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22.x'
+          node-version: 22
 
       - name: Install deps
         run: npm install
@@ -24,13 +24,16 @@ jobs:
       - name: Build web app
         run: npm run build
 
-      - name: Fix Gradle Wrapper
+      - name: Fix Potential Corruption
         run: |
           cd android
-          # Ensure the wrapper is executable
+          # Ensure gradlew exists and is executable
           chmod +x gradlew
-          # If the jar is corrupt, this command will reinstall the wrapper
-          gradle wrapper --gradle-version 8.2
+          # Delete potentially corrupt jar and download a fresh one directly
+          rm -f gradle/wrapper/gradle-wrapper.jar
+          curl -L https://github.com/gradle/gradle/raw/v8.14.3/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+          # Verify the jar exists
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then echo "Jar download failed"; exit 1; fi
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -45,7 +48,6 @@ jobs:
       - name: Build APK
         run: |
           cd android
-          chmod +x gradlew
           ./gradlew assembleDebug
 
       - name: Upload APK
