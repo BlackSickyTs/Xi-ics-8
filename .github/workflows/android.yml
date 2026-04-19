@@ -16,13 +16,21 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22.x'
 
       - name: Install deps
         run: npm install
 
       - name: Build web app
         run: npm run build
+
+      - name: Fix Gradle Wrapper
+        run: |
+          cd android
+          # Ensure the wrapper is executable
+          chmod +x gradlew
+          # If the jar is corrupt, this command will reinstall the wrapper
+          gradle wrapper --gradle-version 8.2
 
       - name: Sync Capacitor
         run: npx cap sync android
