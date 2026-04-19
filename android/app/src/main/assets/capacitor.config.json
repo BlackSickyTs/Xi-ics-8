@@ -1,0 +1,9 @@
+{
+	"appId": "com.anthropod.ai",
+	"appName": "Anthropod AI",
+	"webDir": "dist",
+	"bundledWebRuntime": false,
+	"server": {
+		"androidScheme": "https"
+	}
+}

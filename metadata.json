@@ -1,6 +1,9 @@
 {
-  "name": "Anthropod AI Chat",
-  "description": "A sophisticated AI companion for chat, image generation, and research.",
-  "requestFramePermissions": [],
+  "name": "Anthropod AI",
+  "description": "A high-performance minimalist AI assistant featuring real-time research, DALL-E image generation, and a reactive spiderweb interface.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
   "majorCapabilities": []
 }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>Anthropod AI Chat</title>
+    <meta name="description" content="Anthropod AI generates images and text, enabling deep research and conversational AI experiences.">
+    <meta name="author" content="Mustafa" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&h=630&auto=format&fit=crop">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&h=630&auto=format&fit=crop">
+    <meta property="og:title" content="Anthropod AI Chat">
+  <meta name="twitter:title" content="Anthropod AI Chat">
+  <meta property="og:description" content="The next generation of conversational intelligence. Deep research, stunning image generation, and thoughtful companion for the modern dark web.">
+  <meta name="twitter:description" content="The next generation of conversational intelligence. Deep research, stunning image generation, and thoughtful companion for the modern dark web.">
+  <style>
+    body { margin: 0; background: #020205; min-height: 100vh; }
+    #root {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-DdOBcAns.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DKaP0TTR.css">
+</head>
+
+  <body>
+    <div id="root">
+      <div style="background:#020205; color:#fff; height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:sans-serif; position:fixed; inset:0; z-index:9999;">
+        <div style="width:40px; height:40px; border:3px solid rgba(255,255,255,0.1); border-top-color:#fff; border-radius:50%; animation:spin 1s linear infinite; margin-bottom:20px;"></div>
+        <p style="opacity:0.5; font-size:14px; letter-spacing:0.05em;">ANTHROPOD INITIALIZING</p>
+      </div>
+    </div>
+    <style>
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+    <script>
+      // failsafe check
+      window.onload = () => {
+        console.log("Window Loaded. Checking root...");
+        setTimeout(() => {
+          const root = document.getElementById('root');
+          if (root && root.innerHTML.includes('INITIALIZING')) {
+             console.error("React failed to mount within 8 seconds.");
+          }
+        }, 8000);
+      };
+    </script>
+  </body>
+</html>
